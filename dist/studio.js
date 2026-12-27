@@ -102,7 +102,7 @@
          levels.push({o,g,simplified});
        }
      }
-     if(!o.isInstancedMesh)eligible.push(o);
+     if(!o.isInstancedMesh&&o.parent?.name!=='Love_note')eligible.push(o);
      let fixed=true,outside=false;
      for(let p=o;p;p=p.parent){
        if(/^(Item_|Door_|Cup_)/.test(p.name)||p.userData.movable||p.userData.action)fixed=false;
