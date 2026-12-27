@@ -116,7 +116,7 @@ window.addDeskNote = function(desk,{Plane,Mesh,Group,Paper,Basic,CanvasTexture,s
   geo.setAttribute('color',new Attribute(new Float32Array(colors),3));
   geo.setIndex(ids);
   geo.computeBoundingSphere();
-  const mat=new Paper({map:map(ink),ior:1.26,roughness:.89,metalness:0,vertexColors:true});
+  const mat=new Paper({map:map(ink),ior:1.26,roughness:.89,metalness:0,vertexColors:true,polygonOffset:true,polygonOffsetUnits:-2});
   mat.name='Handwritten paper';
   const sheet=new Mesh(geo,mat);
   sheet.name='Love_note_paper';sheet.receiveShadow=false;sheet.rotation.x=-Math.PI/2;
@@ -135,7 +135,7 @@ window.addDeskNote = function(desk,{Plane,Mesh,Group,Paper,Basic,CanvasTexture,s
     }
     sh.closePath();sh.fill();
   }
-  const shade=new Mesh(new Plane(span,span),new Basic({map:map(sh),color:0x301b09,opacity:.77,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}));
-  shade.name='Love_note_contact';shade.rotation.x=-Math.PI/2;shade.position.y=.000035;
+  const shade=new Mesh(new Plane(span,span),new Basic({map:map(sh),color:0x301b09,opacity:.77,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:0,polygonOffsetUnits:-1}));
+  shade.name='Love_note_contact';shade.rotation.x=-Math.PI/2;shade.position.y=.00007;
   shade.raycast=()=>{};root.add(shade);
 };
