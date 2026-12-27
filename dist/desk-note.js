@@ -58,35 +58,84 @@ window.addDeskNote = function(desk,{Plane,Mesh,Group,Paper,Basic,CanvasTexture,s
   stroke('M498 612 Q500 626 515 623 C532 619 550 581 536 580 Q516 578 522 598 C526 610 536 619 541 629 M520 596 Q517 579 535 579 M539 587 Q537 604 526 613',3.2);
   stroke('M658 647 C638 619 605 554 610 522 C612 492 653 516 648 576 Q638 595 641 597 L650 597 L640 596 Q634 579 677 547 C701 528 704 534 695 558 Q681 596 666 623 L660 642',2.8);
   stroke('M612 518 Q601 552 656 645 M638 584 Q655 561 686 541 M696 536 Q706 531 680 593',1.35);
-  const geo=new Plane(side,side,28,28);
+  // Distances in metres. The top 15 mm stay bonded to the desk.
+  // Roll the free corner about a diagonal axis, preserving arc length.
+  const n=32,stride=n+1,count=stride*stride,thickness=.00013;
+  const geo=new Plane(side,side,n,n);
   const {position,uv}=geo.attributes;
-  for(let i=0;i<position.count;i++){
+  const colors=[],rim=[];
+  for(let i=0;i<count;i++){
     const u=uv.getX(i),v=1-uv.getY(i);
-    // Inverse perspective of the photographed trapezoid. UVs stay on the sheet.
     const py=v/(1.13-.13*v);
     uv.setXY(i,(145-43*py+(671+85*py)*u-80)/800,1-(287-5*u+py*(657+5*u)-270)/690);
-    const curl=.00012+.00115*v**3+.00095*v**5*u**6+.00019*v*v*Math.cos(u*6);
-    position.setZ(i,curl);
-    if(u===1&&v===1)position.setX(i,side/2-.00075);
+    const free=Math.max(0,(v-.155)/.845);
+    const dist=Math.max(0,.0185-side*(.60*(1-u)+.80*(1-v)));
+    const radius=.015,theta=dist/radius,shorten=dist-radius*Math.sin(theta);
+    const bow=free**2*(.0028+.0012*u+.0021*(1-u)**5-.0012*Math.sin(Math.PI*u));
+    const wave=.00046*free**2*Math.sin(10*u+1.6*v);
+    const lift=radius*(1-Math.cos(theta));
+    position.setXYZ(i,side*(u-.5)-.6*shorten,side*(.5-v)+.8*shorten+.00019*free**3,
+      .00021+bow+wave+lift);
+    // Diffuse falloff along the rolled edge and the narrow glue line.
+    const light=1-.28*(1-Math.cos(theta))-.045*free**3-.037*Math.exp(-(((v-.15)/.06)**2));
+    colors.push(light,light,light);
   }
   geo.computeVertexNormals();
-  const mat=new Paper({map:map(ink),ior:1.26,roughness:.93,metalness:0,side:2,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-2});
+  // Blank reverse and cut edge share the same texture atlas and draw call.
+  const vertices=[...position.array],coords=[...uv.array],ids=[...geo.index.array];
+  const normal=geo.attributes.normal,normals=[...normal.array];
+  for(let i=0;i<count;i++){
+    for(let j=0;j<3;j++){
+      vertices.push(position.array[3*i+j]-thickness*normal.array[3*i+j]);
+      normals.push(-normal.array[3*i+j]);
+    }
+    coords.push(.5,.15);colors.push(.55,.48,.33);
+  }
+  for(let i=0;i<geo.index.count;i+=3){
+    const t=geo.index.array;
+    ids.push(count+t[i],count+t[i+2],count+t[i+1]);
+  }
+  for(let i=0;i<n;i++)rim.push(i);
+  for(let i=0;i<n;i++)rim.push(n+i*stride);
+  for(let i=0;i<n;i++)rim.push(count-1-i);
+  for(let i=0;i<n;i++)rim.push((n-i)*stride);
+  for(let i=0;i<rim.length;i++){
+    const a=rim[i],b=rim[(i+1)%rim.length],k=vertices.length/3;
+    const dx=position.getX(b)-position.getX(a),dy=position.getY(b)-position.getY(a);
+    const len=Math.hypot(dx,dy);
+    for(const j of [a,b,a+count,b+count]){
+      vertices.push(vertices[3*j],vertices[3*j+1],vertices[3*j+2]);
+      normals.push(-dy/len,dx/len,0);coords.push(.5,.15);colors.push(.94,.88,.68);
+    }
+    ids.push(k,k+1,k+2,k+2,k+1,k+3);
+  }
+  const Attribute=position.constructor;
+  geo.setAttribute('position',new Attribute(new Float32Array(vertices),3));
+  geo.setAttribute('normal',new Attribute(new Float32Array(normals),3));
+  geo.setAttribute('uv',new Attribute(new Float32Array(coords),2));
+  geo.setAttribute('color',new Attribute(new Float32Array(colors),3));
+  geo.setIndex(ids);
+  geo.computeBoundingSphere();
+  const mat=new Paper({map:map(ink),ior:1.26,roughness:.89,metalness:0,vertexColors:true});
   mat.name='Handwritten paper';
   const sheet=new Mesh(geo,mat);
   sheet.name='Love_note_paper';sheet.receiveShadow=false;sheet.rotation.x=-Math.PI/2;
   root.add(sheet);
-  // A soft contact shadow widens toward the unglued edge.
-  const sh=canvas(256);
-  const mask=sh.createImageData(256,256);
-  for(let y=0;y<256;y++)for(let x=0;x<256;x++){
-    const v=Math.max(0,(y-23)/210),blur=.95+3.1*v**3;
-    const dx=Math.max(0,23-x,x-233),dy=Math.max(0,23-y,y-233-v);
-    const i=4*(y*256+x);
-    mask.data[i]=mask.data[i+1]=mask.data[i+2]=255;
-    mask.data[i+3]=Math.round(165*Math.exp(-(dx*dx+dy*dy)/(2*blur*blur)));
+  // Integrate an area light over the actual perimeter once. The gap below the
+  // curled corner creates a wider penumbra than the glued edge.
+  const sh=canvas(384),span=.146;
+  sh.fillStyle='#fff';sh.globalAlpha=.013;
+  for(let sample=0;sample<72;sample++){
+    const angle=sample*2.39996323,r=Math.sqrt((sample+.5)/72);
+    const sx=-.26+.94*r*Math.cos(angle),sy=.42+.94*r*Math.sin(angle);
+    sh.beginPath();
+    for(const i of rim){
+      const h=position.getZ(i)+.00032;
+      sh.lineTo(384*(.5+(position.getX(i)+sx*h)/span),384*(.5+(-position.getY(i)+sy*h)/span));
+    }
+    sh.closePath();sh.fill();
   }
-  sh.putImageData(mask,0,0);
-  const shade=new Mesh(new Plane(.12,.12),new Basic({map:map(sh),color:0x261506,opacity:.48,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}));
+  const shade=new Mesh(new Plane(span,span),new Basic({map:map(sh),color:0x301b09,opacity:.77,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}));
   shade.name='Love_note_contact';shade.rotation.x=-Math.PI/2;shade.position.y=.000035;
   shade.raycast=()=>{};root.add(shade);
 };

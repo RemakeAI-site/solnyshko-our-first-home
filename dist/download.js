@@ -1,4 +1,4 @@
-/* Private, client-side export of the local V96.5 web files. */
+/* Private, client-side export of the local V96.6 web files. */
 (function(root){
   'use strict';
   function check(signal){if(signal?.aborted)throw new DOMException('Отменено','AbortError')}
@@ -20,7 +20,7 @@
     throw new Error('Контрольная сумма не совпала: '+item.name);
   }
   async function build({manifest,part='full',ziplib,fetcher,write,signal,onProgress=()=>{}}){
-    if(manifest.version!=='96.5'||!Array.isArray(manifest.files)||manifest.files.length!==134)throw new Error('Неверный список файлов');
+    if(manifest.version!=='96.6'||!Array.isArray(manifest.files)||manifest.files.length!==134)throw new Error('Неверный список файлов');
     const files=manifest.files.filter(x=>part==='full'||x.part===Number(part));
     if(!files.length)throw new Error('Архив пуст');
     const total=files.reduce((n,x)=>n+x.bytes,0);let done=0,chain=Promise.resolve(),failure=null,finished=false;
@@ -47,7 +47,7 @@
   const by=id=>document.getElementById(id),buttons=[...document.querySelectorAll('[data-pack]')];
   let controller=null,objectUrl=null;
   const fmt=b=>(b/1e6).toFixed(1)+' МБ';
-  const names={full:'SOLNYSHKO_OUR_FIRST_HOME_V96.5.zip','1':'01_SOLNYSHKO_V96.5_GAME_2K.zip','2':'02_SOLNYSHKO_V96.5_4K.zip','3':'03_SOLNYSHKO_V96.5_8K.zip'};
+  const names={full:'SOLNYSHKO_OUR_FIRST_HOME_V96.6.zip','1':'01_SOLNYSHKO_V96.6_GAME_2K.zip','2':'02_SOLNYSHKO_V96.6_4K.zip','3':'03_SOLNYSHKO_V96.6_8K.zip'};
   function clearLink(){by('save').hidden=true;if(objectUrl){URL.revokeObjectURL(objectUrl);objectUrl=null}}
   by('cancel').onclick=()=>controller?.abort();
   async function run(part){
