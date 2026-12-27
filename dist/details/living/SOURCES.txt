@@ -1,0 +1,3 @@
+Living detail collection, v5.5. Original handcrafted furniture, stoneware, olive sprigs, mug and printed cover. Original geometry, no third-party mesh.
+Linen: Poly Haven rough_linen https://polyhaven.com/a/rough_linen (CC0 1.0); solid bentwood: mocha_oak_veneer https://polyhaven.com/a/mocha_oak_veneer (CC0 1.0). Both reuse V5 packed approved surface calibration, 1024 × 1024 base colour, tangent normal and roughness; https://polyhaven.com/license.
+Original printed book jacket artwork and printed typography rendered in DejaVu Sans/Serif (DejaVu Fonts license, font binaries not included).

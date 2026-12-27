@@ -1,0 +1,268 @@
+{
+  "version": 1,
+  "dimensions": 4096,
+  "copyright": "CC0 source materials, calibrated for project; no synthetic enlargement; 4K web JPEG encoding optimized; originals retained in master",
+  "materials": {
+    "Oak": {
+      "map": {
+        "path": "Oak_diff_4096.jpg",
+        "width": 4096,
+        "height": 4096,
+        "bytes": 4393338,
+        "sha256": "436310898c3ccabe4d8f754770325beb98298b45a93d53d9a59ac6f23d5aeeac",
+        "sourceSha256": "ea5d41afc3f152d2926e116b472d46f2814b038db9691c311f3a99cbf6874451",
+        "jpegQuality": 88
+      },
+      "normalMap": {
+        "path": "Oak_nor_gl_4096.jpg",
+        "width": 4096,
+        "height": 4096,
+        "bytes": 4114018,
+        "sha256": "da067faeea333883e8d6153e6dcfb00cb14a16b8027b7c704e8a23743bc11887",
+        "sourceSha256": "0e004fb01f50ee32c2dd3b5d1b4a9bd0f6fe21ed48b793cdc9a2efc78649d22e",
+        "jpegQuality": 86
+      },
+      "roughnessMap": {
+        "path": "Oak_rough_4096.jpg",
+        "width": 4096,
+        "height": 4096,
+        "bytes": 4945666,
+        "sha256": "1482510cebea91ca2e7108b9b2992290f1041e90e9a7201c91527461b837c359",
+        "sourceSha256": "9bef2f8c7b44ba8246095972a4f567eb142d25844905086f8c970a8f20361835",
+        "jpegQuality": 82
+      }
+    },
+    "Ivory": {
+      "map": {
+        "path": "Ivory_diff_4096.jpg",
+        "width": 4096,
+        "height": 4096,
+        "bytes": 2108406,
+        "sha256": "3f8c2c8f9e63a5f9f8e52bc878a7277eff452f628040ff2d993a60ef469463ac",
+        "sourceSha256": "83d8d8b38662803218d3d26405d5b7d075cc0898dcb2071eec91824c81acffe4",
+        "jpegQuality": 88
+      },
+      "normalMap": {
+        "path": "Ivory_nor_gl_4096.jpg",
+        "width": 4096,
+        "height": 4096,
+        "bytes": 9927146,
+        "sha256": "c57e004de01a1855f79eac85ca38e3256d13e23a39414ddf34c97e65e9de258e",
+        "sourceSha256": "d089766547bf4706121f31081aecf791422effdfbe8d3c0501d41e19fc197f38",
+        "jpegQuality": 86
+      },
+      "roughnessMap": {
+        "path": "Ivory_rough_4096.jpg",
+        "width": 4096,
+        "height": 4096,
+        "bytes": 4112789,
+        "sha256": "b7e2fcfc488a0cd71ce2fa54c7ea31cc76eddb8f8a86bf3dca016cf2a723572c",
+        "sourceSha256": "3e180d594f99c90c9f7a72e2f293030e233a57c957db622a79c153d5978ea7d2",
+        "jpegQuality": 82
+      }
+    },
+    "Walnut": {
+      "map": {
+        "path": "Walnut_diff_4096.jpg",
+        "width": 4096,
+        "height": 4096,
+        "bytes": 3201780,
+        "sha256": "e5319f1e7732dea37f6d36235a70ac9935806e5058e811b636da6302710362a6",
+        "sourceSha256": "504fb8d96d29dc146a6b2e68150a6e4c4fffe87e50beb864294c469c26e65456",
+        "jpegQuality": 88
+      },
+      "normalMap": {
+        "path": "Walnut_nor_gl_4096.jpg",
+        "width": 4096,
+        "height": 4096,
+        "bytes": 2010380,
+        "sha256": "09928e3169701a800864c78bf93ab461afe3345eb9901d792eda0decee054209",
+        "sourceSha256": "28fd14a2021e1aa970bcfb3f26191759dba7b17fb1ea66c46ced8a8517849cf2",
+        "jpegQuality": 86
+      },
+      "roughnessMap": {
+        "path": "Walnut_rough_4096.jpg",
+        "width": 4096,
+        "height": 4096,
+        "bytes": 3753919,
+        "sha256": "cee6360fd3888684971dd437f0e9446d3f5189ae0be29855a4271cffb4f84a0c",
+        "sourceSha256": "146b3b81f7ca3733d6ed7d15689b593e309cb560c62294becd18bea1939a1f5a",
+        "jpegQuality": 82
+      }
+    },
+    "Stone": {
+      "map": {
+        "path": "Stone_diff_4096.jpg",
+        "width": 4096,
+        "height": 4096,
+        "bytes": 2331984,
+        "sha256": "d140fbe248b520ab5ce3f513c8ae0292226aa5d2bd42e2f7b61c852fbd969b9c",
+        "sourceSha256": "c35131908d04cfc31e6caa8d9a27dd025a8a32ebfa82d570bb43a5345f76769d",
+        "jpegQuality": 88
+      },
+      "normalMap": {
+        "path": "Stone_nor_gl_4096.jpg",
+        "width": 4096,
+        "height": 4096,
+        "bytes": 236171,
+        "sha256": "2756f365b737489f72c40d3f186bc07b935453d3bf9f405e8328c084a2233a2a",
+        "sourceSha256": "611b8be64b9b8301565344ae1d093c3567960d2e4b680619c6087f5f77231d45",
+        "jpegQuality": 86
+      },
+      "roughnessMap": {
+        "path": "Stone_rough_4096.jpg",
+        "width": 4096,
+        "height": 4096,
+        "bytes": 3224646,
+        "sha256": "748d0cfa4637e8fe32417c2bb4b6b2e2266ec13ec992eb4be4f145775c024592",
+        "sourceSha256": "260d99f87c1e240fe99d3fa7f0423d2bce428c6447301634dd660d825c55ddcf",
+        "jpegQuality": 82
+      }
+    },
+    "Boucle": {
+      "map": {
+        "path": "Boucle_diff_4096.jpg",
+        "width": 4096,
+        "height": 4096,
+        "bytes": 2079813,
+        "sha256": "4d9af811f128adc998b36f52393b3fe6a06f67d1019d8c5b643fcee1da6fd56c",
+        "sourceSha256": "1341833850afa5daa0d65e4b40c8bba927ab290f50e455ca9293597202e23391",
+        "jpegQuality": 88
+      },
+      "normalMap": {
+        "path": "Boucle_nor_gl_4096.jpg",
+        "width": 4096,
+        "height": 4096,
+        "bytes": 2453594,
+        "sha256": "61814886c2435f2d3f4cc2321bfbaba27b7fa2ffdb28cd74bb5c120703886a2f",
+        "sourceSha256": "1f5288eac5c3c12450cc73bd1d73c5e31c71afa79ebf5e1175de6ee85cb91286",
+        "jpegQuality": 86
+      },
+      "roughnessMap": {
+        "path": "Boucle_rough_4096.jpg",
+        "width": 4096,
+        "height": 4096,
+        "bytes": 2064663,
+        "sha256": "ab4f05a091501c5ec3becb772a05b25c1a08c213fa0d79e54bc1de437ec861b1",
+        "sourceSha256": "063094d7370b706f835586703280f313eccc249df5d46086999782fca75f8d25",
+        "jpegQuality": 82
+      }
+    },
+    "Linen": {
+      "map": {
+        "path": "Linen_diff_4096.jpg",
+        "width": 4096,
+        "height": 4096,
+        "bytes": 4613329,
+        "sha256": "f5cb1c7e3b6b907359366376102323d754142ea63df306c468b764b847d029fd",
+        "sourceSha256": "99349c6153963cc932178ae23f9a956bad6f6eb0d8abaa08676f97c5bdeb730f",
+        "jpegQuality": 88
+      },
+      "normalMap": {
+        "path": "Linen_nor_gl_4096.jpg",
+        "width": 4096,
+        "height": 4096,
+        "bytes": 6122709,
+        "sha256": "c0d2c966ef8c478a6dcd341a14022bb0852908cd78d8ed57654563a55ddc902e",
+        "sourceSha256": "5e17b76de7e6c86f910b8d42941601a5be914294a9880a37fed2ed716b03485b",
+        "jpegQuality": 86
+      },
+      "roughnessMap": {
+        "path": "Linen_rough_4096.jpg",
+        "width": 4096,
+        "height": 4096,
+        "bytes": 4921628,
+        "sha256": "6509c304a0d4715b551875c04c3d690af7a720012a09b56badf5e52e58133e9f",
+        "sourceSha256": "c6135a2df13fee15a3c4bfa549a3d7fb8477d3bbcaee96f80fc5ff951cfd9e18",
+        "jpegQuality": 82
+      }
+    },
+    "ChocFabric": {
+      "map": {
+        "path": "ChocFabric_diff_4096.jpg",
+        "width": 4096,
+        "height": 4096,
+        "bytes": 4693702,
+        "sha256": "1b7810b6f6f1958b9084d88ef14adc173b5bc81406347fe98d8564bbc6eaa49a",
+        "sourceSha256": "f4ebac3d48fa41e25b4fbfeaed464ca96de13cc27fef4b3137fff7cd91e01c29",
+        "jpegQuality": 88
+      },
+      "normalMap": {
+        "path": "Linen_nor_gl_4096.jpg",
+        "width": 4096,
+        "height": 4096,
+        "bytes": 6122709,
+        "sha256": "c0d2c966ef8c478a6dcd341a14022bb0852908cd78d8ed57654563a55ddc902e",
+        "sourceSha256": "5e17b76de7e6c86f910b8d42941601a5be914294a9880a37fed2ed716b03485b",
+        "jpegQuality": 86
+      },
+      "roughnessMap": {
+        "path": "ChocFabric_rough_4096.jpg",
+        "width": 4096,
+        "height": 4096,
+        "bytes": 5043617,
+        "sha256": "bcda28d0ad44b16a69f06f2aadd9cbf7f322b811396c9c4dde2d864a79a5d986",
+        "sourceSha256": "e76065f5c27333b6300a42cefcbd91a4742e3c6d88877ab5cdf53e10a9ccb2a9",
+        "jpegQuality": 82
+      }
+    },
+    "Sheer": {
+      "map": {
+        "path": "Sheer_diff_4096.jpg",
+        "width": 4096,
+        "height": 4096,
+        "bytes": 1757859,
+        "sha256": "4369231c1e354651fc78a5595e66d0cebc3e79e5ce51be919bf07bb99e6bb74a",
+        "sourceSha256": "4f450dd8a31aa2a7a07411eae67a6e7e47d648d13e1996edb909c69438cd3946",
+        "jpegQuality": 88
+      },
+      "normalMap": {
+        "path": "Linen_nor_gl_4096.jpg",
+        "width": 4096,
+        "height": 4096,
+        "bytes": 6122709,
+        "sha256": "c0d2c966ef8c478a6dcd341a14022bb0852908cd78d8ed57654563a55ddc902e",
+        "sourceSha256": "5e17b76de7e6c86f910b8d42941601a5be914294a9880a37fed2ed716b03485b",
+        "jpegQuality": 86
+      },
+      "roughnessMap": {
+        "path": "Sheer_rough_4096.jpg",
+        "width": 4096,
+        "height": 4096,
+        "bytes": 4050974,
+        "sha256": "1b2c1d39289ad5f3837ca7318596d610cb9a0a3b5df7cfede116a8fb70a067a9",
+        "sourceSha256": "4f9904e5e1105ebc6cadc9215383da6aacda1a8f0e3f9727a701edea31e23759",
+        "jpegQuality": 82
+      }
+    },
+    "Rug": {
+      "map": {
+        "path": "Rug_diff_4096.jpg",
+        "width": 4096,
+        "height": 4096,
+        "bytes": 3052626,
+        "sha256": "29d8c291f6cb7b52e7099d3796981eee4a610ecce6bf23ae19fe156db079b0c0",
+        "sourceSha256": "498ad7e66572b3fbf2e61521da6698b2bdff48e58051862d7898f84c73455258",
+        "jpegQuality": 88
+      },
+      "normalMap": {
+        "path": "Rug_nor_gl_4096.jpg",
+        "width": 4096,
+        "height": 4096,
+        "bytes": 6246438,
+        "sha256": "a189b44c93c054c2b86fedf298fd2a7fc654bf6936480f51ffb09440fcb5d0c6",
+        "sourceSha256": "d413af352c89481a0ef5146b1e6b470b44552f9682d72eeac2c988560fde6626",
+        "jpegQuality": 86
+      },
+      "roughnessMap": {
+        "path": "Rug_rough_4096.jpg",
+        "width": 4096,
+        "height": 4096,
+        "bytes": 4070278,
+        "sha256": "4893a663de70c564456468e061900cf74536dab915faa62aa12d5681b802540c",
+        "sourceSha256": "064e5509b28e8e52928c3484da91dbec8ab7208d553aa78489bc225da8547ebf",
+        "jpegQuality": 82
+      }
+    }
+  }
+}

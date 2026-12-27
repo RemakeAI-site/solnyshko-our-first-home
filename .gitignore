@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.log
+*.zip
+.DS_Store
+/door62.png
+/walk62.png

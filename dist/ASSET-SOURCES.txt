@@ -1,0 +1,30 @@
+СОЛНЫШКО · OUR FIRST HOME V3 — библиотечные карты
+
+Travertine001: https://ambientcg.com/view?id=Travertine001 — CC0 1.0
+residential_garden: https://polyhaven.com/a/residential_garden — CC0 1.0
+curly_teddy_natural: https://polyhaven.com/a/curly_teddy_natural — CC0 1.0
+mocha_oak_veneer: https://polyhaven.com/a/mocha_oak_veneer — CC0 1.0
+oak_veneer_01: https://polyhaven.com/a/oak_veneer_01 — CC0 1.0
+rough_linen: https://polyhaven.com/a/rough_linen — CC0 1.0
+white_plaster_02: https://polyhaven.com/a/white_plaster_02 — CC0 1.0
+wool_boucle: https://polyhaven.com/a/wool_boucle — CC0 1.0
+
+Poly Haven: https://polyhaven.com/license
+ambientCG: https://docs.ambientcg.com/license/
+Карты обработаны по цвету, масштабу и разрешению; исходники и подробная ведомость — в мастер-проекте. Дневная панорама JPEG из residential_garden HDRI встраивается в HTML.
+
+Декор V3 — CC0 модели: https://polyhaven.com/a/potted_plant_02, https://polyhaven.com/a/ceramic_vase_01, https://polyhaven.com/a/throw_pillows_01.
+
+V4: desk_lamp_arm_01 — https://polyhaven.com/a/desk_lamp_arm_01, CC0 1.0; исходные хэши в lamp_sources.json мастер-проекта.
+
+V5.1: entrance corridor authored in Blender; current library materials retained, no new external photo asset.
+V5.2: native 8K diffuse source maps, CC0 Poly Haven and ambientCG (see hd/manifest8.json). The one-surface 8K mode uses no enlargement of 4K. Color calibration matched previous 4K palette: native 8192-wide images, Boucle 8192×8072; other maps 8192². 8K is color only; 4K retains three maps. 
+
+V5.4: room-local day/evening radiance baked from the user's existing Blender geometry and CC0 materials. Vertex AO ray-cast computed locally, no exterior data or AI-generated images. 2K detail maps downsampled from the existing verified 4K source maps.
+V5.5: 31 groups of individually modelled details, cream socket plates, beveled 191 existing floorboards. Living/bed/kitchen materials reuse previously verified CC0 Poly Haven rough_linen and mocha_oak_veneer. Sources in details/{living,kitchen_bath,bed_hall}/. No external runtime requests. Geometry overlay original, editable-parent linkage preserved.
+
+V5.9: 307790 detail-vertex contact occlusion baked from the actual mesh geometry
+(Blender BVHTree, 5878200 directed rays; normalized glTF COLOR_0; no new texture images).
+Reuses the original CC0 texture maps and geometry; no additional external services.
+
+V6.0 — original Blender accessories in objects.glb. PMREM maps studio and garden prefiltered from the bundled Three.js RoomEnvironment and existing residential_garden panorama. The LOD index data was generated offline with meshoptimizer. No runtime meshoptimizer library or external network services are required.

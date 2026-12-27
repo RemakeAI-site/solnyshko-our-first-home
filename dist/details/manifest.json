@@ -1,0 +1,486 @@
+{
+  "version": 1,
+  "packs": [
+    {
+      "path": "details/living/detail.glb",
+      "bytes": 4605768,
+      "sha256": "9cf2142ddd529715e74876d5163e5b0966e2a2c5be30c53ae78765b4e38ef38c",
+      "triangles": 50406,
+      "roots": [
+        {
+          "name": "Detail_Living_Joinery_A",
+          "attachTo": "Item_DiningSeat_A",
+          "remove": [
+            "Curved_back_rail",
+            "Upholstered_back"
+          ]
+        },
+        {
+          "name": "Detail_Living_Joinery_B",
+          "attachTo": "Item_DiningSeat_B",
+          "remove": [
+            "Curved_back_rail.001",
+            "Upholstered_back.001"
+          ]
+        },
+        {
+          "name": "Detail_Living_Joinery_Studio",
+          "attachTo": "Item_DeskChair",
+          "remove": [
+            "Curved_back_rail.002",
+            "Upholstered_back.002"
+          ]
+        },
+        {
+          "name": "Detail_Living_SpunPendant",
+          "attachTo": "CeilingTrim_Living",
+          "remove": [
+            "Dining_pendant_diffuser",
+            "Dining_pendant_shade"
+          ]
+        },
+        {
+          "name": "Detail_Living_StonewareForTwo",
+          "attachTo": "Item_DiningTable",
+          "remove": []
+        },
+        {
+          "name": "Detail_Living_OliveSprigs",
+          "attachTo": "Item_DiningTable",
+          "remove": [
+            "Dry_stem",
+            "Dry_stem.001",
+            "Dry_stem.002"
+          ]
+        },
+        {
+          "name": "Detail_Living_CoffeeRitual",
+          "attachTo": "Item_CoffeeTable",
+          "remove": []
+        },
+        {
+          "name": "Detail_Living_MachinedKeys",
+          "attachTo": "Item_Desk",
+          "remove": []
+        },
+        {
+          "name": "Detail_Living_WovenThrow",
+          "attachTo": "Item_Sofa",
+          "remove": []
+        }
+      ]
+    },
+    {
+      "path": "details/kitchen_bath/detail.glb",
+      "bytes": 1935608,
+      "sha256": "e55efb458ff8a9687fd69b4a99e2ab5b31dbc76a4ab35e25b49b0b3eeb217ed4",
+      "triangles": 53368,
+      "roots": [
+        {
+          "name": "Detail_KitchenBath_Kettle",
+          "attachTo": "Built_Kitchen",
+          "remove": []
+        },
+        {
+          "name": "Detail_KitchenBath_InductionSilkScreen",
+          "attachTo": "Built_Kitchen",
+          "remove": [
+            "Induction_mark",
+            "Induction_mark.001",
+            "Induction_mark.002",
+            "Induction_mark.003"
+          ]
+        },
+        {
+          "name": "Detail_KitchenBath_CoffeeRitual",
+          "attachTo": "Built_Kitchen",
+          "remove": []
+        },
+        {
+          "name": "Detail_KitchenBath_UtensilCrock",
+          "attachTo": "Built_Kitchen",
+          "remove": []
+        },
+        {
+          "name": "Detail_KitchenBath_KitchenMixer",
+          "attachTo": "Built_Kitchen",
+          "remove": [
+            "Gooseneck_mixer"
+          ]
+        },
+        {
+          "name": "Detail_KitchenBath_KitchenTowel",
+          "attachTo": "Built_Kitchen",
+          "remove": []
+        },
+        {
+          "name": "Detail_KitchenBath_BathTextile",
+          "attachTo": "Built_TowelRail",
+          "remove": [
+            "Folded_towel"
+          ]
+        },
+        {
+          "name": "Detail_KitchenBath_Shower",
+          "attachTo": "Built_Shower",
+          "remove": [
+            "Soap_bottle",
+            "Soap_bottle.001"
+          ]
+        },
+        {
+          "name": "Detail_KitchenBath_Washer",
+          "attachTo": "Built_Laundry",
+          "remove": []
+        }
+      ]
+    },
+    {
+      "path": "details/bed_hall/detail.glb",
+      "bytes": 2555904,
+      "sha256": "49a65fe55244a8fc531be8308df19fe4f3135e51c7683ab0661f2d107a0e8fc7",
+      "triangles": 79696,
+      "roots": [
+        {
+          "name": "Detail_BedHall_WovenCover",
+          "attachTo": "Item_Bed",
+          "remove": [
+            "Woven_throw",
+            "V4_Throw_bound_end_0",
+            "V4_Throw_bound_end_1"
+          ]
+        },
+        {
+          "name": "Detail_BedHall_BedsideBotanicals",
+          "attachTo": "Item_Nightstand0",
+          "remove": []
+        },
+        {
+          "name": "Detail_BedHall_HallCarryall",
+          "attachTo": "Built_HallStorage",
+          "remove": []
+        },
+        {
+          "name": "Detail_BedHall_BalconyCoffee",
+          "attachTo": "Item_BalconyTable",
+          "remove": []
+        },
+        {
+          "name": "Detail_BedHall_SoftPillows",
+          "attachTo": "Item_Bed",
+          "remove": [
+            "V4_Sleeping_pillow_corded_seam",
+            "V4_Sleeping_pillow.001_corded_seam",
+            "Sleeping_pillow",
+            "Sleeping_pillow.001"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "details/architecture/detail.glb",
+      "bytes": 1293860,
+      "sha256": "c28e20efe9c458a43a33f3ad3b90626fe8a18a8426a62cec9439094646d7fd36",
+      "triangles": 27840,
+      "roots": [
+        {
+          "name": "Detail_Architecture_Socket_Desk",
+          "attachTo": "Wall_N3",
+          "remove": []
+        },
+        {
+          "name": "Detail_Architecture_Socket_BedLeft",
+          "attachTo": "Wall_W",
+          "remove": []
+        },
+        {
+          "name": "Detail_Architecture_Socket_BedRight",
+          "attachTo": "Wall_W",
+          "remove": []
+        },
+        {
+          "name": "Detail_Architecture_Socket_Living",
+          "attachTo": "Wall_E",
+          "remove": []
+        },
+        {
+          "name": "Detail_Architecture_Socket_TV",
+          "attachTo": "Wall_I_Bed_E",
+          "remove": []
+        },
+        {
+          "name": "Detail_Architecture_Socket_KitchenLeft",
+          "attachTo": "Built_Kitchen",
+          "remove": []
+        },
+        {
+          "name": "Detail_Architecture_Socket_KitchenRight",
+          "attachTo": "Built_Kitchen",
+          "remove": []
+        },
+        {
+          "name": "Detail_Architecture_Socket_Hall",
+          "attachTo": "Wall_I_Bath_1",
+          "remove": []
+        }
+      ]
+    },
+    {
+      "path": "details/living58/detail.glb",
+      "bytes": 3722132,
+      "sha256": "cc8eb7ad51a46d81b323e7a7bab0ff969ea0e6dcd722f134d808cf52b59b8732",
+      "triangles": 41832,
+      "roots": [
+        {
+          "name": "Detail_Living_TailoredSofa58",
+          "attachTo": "Item_Sofa",
+          "remove": [
+            "Recessed_plinth",
+            "Rounded_arm",
+            "Rounded_arm.001",
+            "Sofa_frame",
+            "V4_Seat_section_corded_seam",
+            "Seat_section",
+            "V4_Seat_section.001_corded_seam",
+            "Seat_section.001",
+            "V4_Seat_section.002_corded_seam",
+            "Seat_section.002",
+            "V4_Back_cushion_corded_seam",
+            "Back_cushion",
+            "V4_Back_cushion.001_corded_seam",
+            "Back_cushion.001",
+            "V4_Back_cushion.002_corded_seam",
+            "Back_cushion.002"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "details/kitchen58/detail.glb",
+      "bytes": 4331016,
+      "sha256": "e6d05c90916cd7b3b4dafdb019b2be1b621b961bed1f837b85ff240a8863fc5b",
+      "triangles": 46376,
+      "roots": [
+        {
+          "name": "Detail_KitchenBath_Slab058",
+          "attachTo": "Cup_Base0",
+          "remove": [
+            "Furniture_front",
+            "Edge_pull"
+          ]
+        },
+        {
+          "name": "Detail_KitchenBath_Slab158",
+          "attachTo": "Cup_Base1",
+          "remove": [
+            "Furniture_front.001",
+            "Edge_pull.001"
+          ]
+        },
+        {
+          "name": "Detail_KitchenBath_Slab258",
+          "attachTo": "Cup_Base2",
+          "remove": [
+            "Furniture_front.002",
+            "Edge_pull.002"
+          ]
+        },
+        {
+          "name": "Detail_KitchenBath_Slab458",
+          "attachTo": "Cup_Base4",
+          "remove": [
+            "Furniture_front.004",
+            "Edge_pull.004"
+          ]
+        },
+        {
+          "name": "Detail_KitchenBath_Slab558",
+          "attachTo": "Cup_Upper0",
+          "remove": [
+            "Furniture_front.005",
+            "Edge_pull.005"
+          ]
+        },
+        {
+          "name": "Detail_KitchenBath_Slab658",
+          "attachTo": "Cup_Upper1",
+          "remove": [
+            "Furniture_front.006",
+            "Edge_pull.006"
+          ]
+        },
+        {
+          "name": "Detail_KitchenBath_Slab758",
+          "attachTo": "Cup_Upper2",
+          "remove": [
+            "Furniture_front.007",
+            "Edge_pull.007"
+          ]
+        },
+        {
+          "name": "Detail_KitchenBath_Slab858",
+          "attachTo": "Cup_Upper3",
+          "remove": [
+            "Furniture_front.008",
+            "Edge_pull.008"
+          ]
+        },
+        {
+          "name": "Detail_KitchenBath_Slab958",
+          "attachTo": "Cup_Upper4",
+          "remove": [
+            "Furniture_front.009",
+            "Edge_pull.009"
+          ]
+        },
+        {
+          "name": "Detail_KitchenBath_FridgeDoor058",
+          "attachTo": "Built_Kitchen",
+          "remove": [
+            "Fridge_door"
+          ]
+        },
+        {
+          "name": "Detail_KitchenBath_FridgeDoor158",
+          "attachTo": "Built_Kitchen",
+          "remove": [
+            "Fridge_door.001",
+            "Fridge_grip"
+          ]
+        },
+        {
+          "name": "Detail_KitchenBath_Worktop58",
+          "attachTo": "Built_Kitchen",
+          "remove": []
+        },
+        {
+          "name": "Detail_KitchenBath_VanityDrawer058",
+          "attachTo": "Built_Vanity",
+          "remove": [
+            "Vanity_drawer"
+          ]
+        },
+        {
+          "name": "Detail_KitchenBath_VanityDrawer158",
+          "attachTo": "Built_Vanity",
+          "remove": [
+            "Vanity_drawer.001"
+          ]
+        },
+        {
+          "name": "Detail_KitchenBath_VanitySeams58",
+          "attachTo": "Built_Vanity",
+          "remove": []
+        },
+        {
+          "name": "Detail_KitchenBath_ShowerDrain58",
+          "attachTo": "Built_Shower",
+          "remove": [
+            "Drain_grate"
+          ]
+        },
+        {
+          "name": "Detail_KitchenBath_FlushHardware58",
+          "attachTo": "Built_WC",
+          "remove": [
+            "Flush_plate",
+            "Dual_push",
+            "Dual_push.001"
+          ]
+        },
+        {
+          "name": "Detail_KitchenBath_PorcelainSeam58",
+          "attachTo": "Built_WC",
+          "remove": []
+        }
+      ]
+    },
+    {
+      "path": "details/bed58/detail.glb",
+      "bytes": 4516156,
+      "sha256": "c5dceca3d51feaa41da469a2678e54e284f0e7c9101200c84aa3d9a40309fa28",
+      "triangles": 57592,
+      "roots": [
+        {
+          "name": "Detail_BedHall_LinenDuvet58",
+          "attachTo": "Item_Bed",
+          "remove": [
+            "Duvet_draped",
+            "V4_Duvet_bound_end_0",
+            "V4_Duvet_bound_end_1",
+            "V4_Foldback_percale",
+            "V4_Turnback_bound_end_0",
+            "V4_Turnback_bound_end_1"
+          ]
+        },
+        {
+          "name": "Detail_BedHall_TailoredHeadboard58",
+          "attachTo": "Item_Bed",
+          "remove": [
+            "V4_Headboard_upholstery_panel_0",
+            "V4_Headboard_upholstery_panel_1",
+            "V4_Headboard_upholstery_panel_2"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "details/curtain58/detail.glb",
+      "bytes": 861100,
+      "sha256": "2b411cda33943e72e28dfcd5419c72c9cef7d52cf41f7e1d82b2124d99c6265d",
+      "triangles": 43904,
+      "roots": [
+        {
+          "name": "Detail_Architecture_CoutureCurtainBed58",
+          "attachTo": "Curtain_N_Bedroom",
+          "remove": [
+            "Cocoa_drape_L",
+            "Cocoa_drape_R",
+            "Curtain_fine_hem_Cocoa_drape_L_0",
+            "Curtain_fine_hem_Cocoa_drape_L_1",
+            "Curtain_fine_hem_Cocoa_drape_L_2",
+            "Curtain_fine_hem_Cocoa_drape_R_0",
+            "Curtain_fine_hem_Cocoa_drape_R_1",
+            "Curtain_fine_hem_Cocoa_drape_R_2",
+            "Curtain_fine_hem_Voile_L_0",
+            "Curtain_fine_hem_Voile_L_1",
+            "Curtain_fine_hem_Voile_L_2",
+            "Curtain_fine_hem_Voile_R_0",
+            "Curtain_fine_hem_Voile_R_1",
+            "Curtain_fine_hem_Voile_R_2",
+            "Voile_L",
+            "Voile_R"
+          ]
+        },
+        {
+          "name": "Detail_Architecture_CoutureCurtainLiving58",
+          "attachTo": "Curtain_N_Salon",
+          "remove": [
+            "Cocoa_drape_L.001",
+            "Cocoa_drape_R.001",
+            "Curtain_fine_hem_Cocoa_drape_L.001_0",
+            "Curtain_fine_hem_Cocoa_drape_L.001_1",
+            "Curtain_fine_hem_Cocoa_drape_L.001_2",
+            "Curtain_fine_hem_Cocoa_drape_R.001_0",
+            "Curtain_fine_hem_Cocoa_drape_R.001_1",
+            "Curtain_fine_hem_Cocoa_drape_R.001_2",
+            "Curtain_fine_hem_Voile_L.001_0",
+            "Curtain_fine_hem_Voile_L.001_1",
+            "Curtain_fine_hem_Voile_L.001_2",
+            "Curtain_fine_hem_Voile_R.001_0",
+            "Curtain_fine_hem_Voile_R.001_1",
+            "Curtain_fine_hem_Voile_R.001_2",
+            "Voile_L.001",
+            "Voile_R.001"
+          ]
+        }
+      ],
+      "sharedMaterials": {
+        "Curtain58_Ref_ChocFabric": "ChocFabric",
+        "Curtain58_Ref_Sheer": "Sheer",
+        "Curtain58_Ref_Curtain_hem_thread": "Curtain_hem_thread",
+        "Curtain58_Ref_Voile_hem_thread": "Voile_hem_thread"
+      }
+    }
+  ]
+}

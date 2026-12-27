@@ -1,0 +1,160 @@
+{
+  "version": 1,
+  "textureClass": "native-8K-color",
+  "license": "CC0",
+  "materials": {
+    "Oak": {
+      "map": {
+        "path": "8k/Oak_diff_8K.jpg",
+        "width": 8192,
+        "height": 8192,
+        "bytes": 13708914,
+        "sha256": "9c441a96be00396bcdc4216d33bf2e7af177040c6288c0a51f541a9a70b4107e",
+        "sourceSha256": "7d37c1fe4b5064e42a94f032a766081e35e8e98c4576c36e62981aa90f5366a1",
+        "sourceUrl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/8k/oak_veneer_01/oak_veneer_01_diff_8k.jpg",
+        "originalDimensions": [
+          8192,
+          8192
+        ],
+        "jpegQuality": 87,
+        "calibrationMAE": 0.32490074634552
+      }
+    },
+    "Walnut": {
+      "map": {
+        "path": "8k/Walnut_diff_8K.jpg",
+        "width": 8192,
+        "height": 8192,
+        "bytes": 9549250,
+        "sha256": "631173969c242e5f9def84f206c94a56777ae79e25982abb4c2ebdc49aef2fbf",
+        "sourceSha256": "b77ca181da7c424e4e347383ab98f451253d7b00e9aa7277eb3c97c5897505d1",
+        "sourceUrl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/8k/mocha_oak_veneer/mocha_oak_veneer_diff_8k.jpg",
+        "originalDimensions": [
+          8192,
+          8192
+        ],
+        "jpegQuality": 87,
+        "calibrationMAE": 0.3414325714111328
+      }
+    },
+    "Boucle": {
+      "map": {
+        "path": "8k/Boucle_diff_8K.jpg",
+        "width": 8192,
+        "height": 8072,
+        "bytes": 6725490,
+        "sha256": "275a9aefd407f08c9c9e527dcd12ddfe86379bd314d0a0b212978ae73f5452b4",
+        "sourceSha256": "497ee954da01c8f949cd3fb9fbdd7f0b7d8902ce0f95e613f85ddc6c0314b950",
+        "sourceUrl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/8k/curly_teddy_natural/curly_teddy_natural_diff_8k.jpg",
+        "originalDimensions": [
+          8192,
+          8072
+        ],
+        "jpegQuality": 87,
+        "calibrationMAE": 0.345925897359848
+      }
+    },
+    "Linen": {
+      "map": {
+        "path": "8k/Linen_diff_8K.jpg",
+        "width": 8192,
+        "height": 8192,
+        "bytes": 13008206,
+        "sha256": "920c03271716c246b9b77fec5ed486840c2a4279b2377902d34ff0109dec88b0",
+        "sourceSha256": "dc8461f2461d27b419df40f2ea4156d318e04803a937574483eda539c4370f09",
+        "sourceUrl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/8k/rough_linen/rough_linen_diff_8k.jpg",
+        "originalDimensions": [
+          8233,
+          8251
+        ],
+        "jpegQuality": 87,
+        "calibrationMAE": 0.4590137302875519
+      }
+    },
+    "ChocFabric": {
+      "map": {
+        "path": "8k/ChocFabric_diff_8K.jpg",
+        "width": 8192,
+        "height": 8192,
+        "bytes": 13234300,
+        "sha256": "f75b685355fd5a6e6d7438bbcce16a3278f693e335d37c3c44406464af029544",
+        "sourceSha256": "dc8461f2461d27b419df40f2ea4156d318e04803a937574483eda539c4370f09",
+        "sourceUrl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/8k/rough_linen/rough_linen_diff_8k.jpg",
+        "originalDimensions": [
+          8233,
+          8251
+        ],
+        "jpegQuality": 87,
+        "calibrationMAE": 0.467504620552063
+      }
+    },
+    "Rug": {
+      "map": {
+        "path": "8k/Rug_diff_8K.jpg",
+        "width": 8192,
+        "height": 8192,
+        "bytes": 9022808,
+        "sha256": "59d10bbe873b00d79ad49a748596f4f0362a7e370a7a33449f46557a66634867",
+        "sourceSha256": "c5dbbbeebcf29ea548c575c091924fa588209bcb383c077fde0fcb2eb0d05c3f",
+        "sourceUrl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/8k/wool_boucle/wool_boucle_diff_8k.jpg",
+        "originalDimensions": [
+          8192,
+          10152
+        ],
+        "jpegQuality": 87,
+        "calibrationMAE": 0.29643502831459045
+      }
+    },
+    "Ivory": {
+      "map": {
+        "path": "8k/Ivory_diff_8K.jpg",
+        "width": 8192,
+        "height": 8192,
+        "bytes": 6983001,
+        "sha256": "1f0e6679c44ae52f0281b33853903344d636ba1b661f2942c370e87068f01773",
+        "sourceSha256": "fb51b1a1fba44202468c40d89fab8f022a6b0f93e6800b0f1eb64e6a2c92cc25",
+        "sourceUrl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/8k/white_plaster_02/white_plaster_02_diff_8k.jpg",
+        "originalDimensions": [
+          8192,
+          8192
+        ],
+        "jpegQuality": 87,
+        "calibrationMAE": 0.2869480550289154
+      }
+    },
+    "Stone": {
+      "map": {
+        "path": "8k/Stone_diff_8K.jpg",
+        "width": 8192,
+        "height": 8192,
+        "bytes": 9193155,
+        "sha256": "5bcd6dd4e3c7dfc2f2cfd066eeea460da6f1aa2615fa51291df5e846efd38928",
+        "sourceSha256": "3b2ae934fbd1ccd98cd7271e32b139d8123bea1976fb98dd3277e9b4525fc5e4",
+        "sourceUrl": "https://ambientcg.com/get?file=Travertine001_8K-JPG.zip",
+        "originalDimensions": [
+          8192,
+          8192
+        ],
+        "jpegQuality": 87,
+        "calibrationMAE": 0.30003392696380615
+      }
+    },
+    "Sheer": {
+      "map": {
+        "path": "8k/Sheer_diff_8K.jpg",
+        "width": 8192,
+        "height": 8192,
+        "bytes": 4665271,
+        "sha256": "77cf76dd8acdcbcc66c85189f8df6caadcdfd184b69cd5aab446ba80b4301922",
+        "sourceSha256": "dc8461f2461d27b419df40f2ea4156d318e04803a937574483eda539c4370f09",
+        "sourceUrl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/8k/rough_linen/rough_linen_diff_8k.jpg",
+        "originalDimensions": [
+          8233,
+          8251
+        ],
+        "jpegQuality": 87,
+        "calibrationMAE": 0.2934063971042633
+      }
+    }
+  }
+}

@@ -1,0 +1,1 @@
+Original meshes for fictional interior faceplates and sockets. Decorative visual model only, not a wiring specification. Colors derived from project cream palette.
