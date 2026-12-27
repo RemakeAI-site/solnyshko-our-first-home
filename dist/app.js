@@ -4442,8 +4442,30 @@ if(O.active&&!O.running&&!studio.warm&&direct&&(!window.__homeVisual.phone||stud
   finally{studio.restore();A0.setScissorTest(false);A0.shadowMap.needsUpdate=shadows;A0.info.reset()}
 }
 try{studio.hide(O,state.moving,P0,ch);direct?A0.render(ae,P0):Rn.render()}finally{studio.restore();A0.info.autoReset=!0;selected?.restore();cull?.restore(culled.out);perf?.reportRender(performance.now()-renderStart,O.running)}
-}O.forceDraw=()=>{In||!$r||($r=!1,jt&&jt.update(),g())};let _=performance.now();function m(f){requestAnimationFrame(m);let w=Math.max(0,(f-_)/1e3),b=Math.min(.06,w);if(_=f,!document.hidden){window.__homeLightTransition?.tick(),O.active?e9(w,performance.now()):Y.mode==="walk"?A3(b):be.update();for(let[v,T]of io){let A=v.userData.hingeAngle||0,R=tt.lerp(A,T,1-Math.exp(-10*b));Math.abs(R-T)<.003&&(R=T,io.delete(v)),A0.shadowMap.needsUpdate=!0,v.userData.hingeAngle=R,v.rotation.copy(ei.get(v).rot),v.rotateOnWorldAxis(Je(0,1,0),R),Se()}$r&&($r=!1,jt&&jt.update(),g(),jc++,w1+=w,w1>=1&&(d6=Math.round(jc/w1),jc=0,w1=0))}}requestAnimationFrame(m),g();
+}O.forceDraw=()=>{In||!$r||($r=!1,jt&&jt.update(),g())};let _=performance.now();function m(f){requestAnimationFrame(m);let w=Math.max(0,(f-_)/1e3),b=Math.min(.06,w);if(_=f,!document.hidden){window.__homeLightTransition?.tick(),O.active?e9(w,performance.now()):Y.mode==="walk"?A3(b):be.update();for(let[v,T]of io){let A=v.userData.hingeAngle||0,R=tt.lerp(A,T,1-Math.exp(-10*b));Math.abs(R-T)<.003&&(R=T,io.delete(v)),A0.shadowMap.needsUpdate=!0,v.userData.hingeAngle=R,v.rotation.copy(ei.get(v).rot),v.rotateOnWorldAxis(Je(0,1,0),R),Se()}$r&&($r=!1,jt&&jt.update(),g(),jc++,w1+=w,w1>=1&&(d6=Math.round(jc/w1),jc=0,w1=0))}}requestAnimationFrame(m);
+$r=false;
+g();
 if(window.__homeVisual.phone){
-  setTimeout(()=>{if(O.active&&!O.running&&!document.hidden){studio.prime=true;Se()}},800);
+  phoneAssets.clean();
+  // Wait for the closed door to be presented before warming the interior.
+  requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(()=>{
+    if(O.active&&!O.running&&!document.hidden&&!window.__homePerf.busy()){
+      studio.prime=true;Se()
+    }
+  },1200)));
 }
-o0("status").hidden=!0,window.__home={scene:ae,model:zt,ren:A0,cam:P0,st:Y,groups:Cn,doors:to,solids:ki,roomInfo:Vi,select:Bt,teleport:X3,setMode:oo,canStand:lo,step:A3,renderUi:hn,mark:Se,mirrors:D1,portals:L1,lights:Oi,libraryMaterials:ti,glassMaterials:Qr,composer:Rn,performance:window.__homePerf?.state,culling:window.__homeCuller?.state,hd:$,catalog:Vs,hdToggle:W3,hdSchedule:Gs,stopHd:Gi,hdOrig:ro,hdApplied:N1,contact:Xe,reflective:Pn,probeStatus:Ct,probeCache:kt,mobileHdProfile:Hi,hdBudget:k3,entry:O,startEntrance:Qc,resetEntrance:zs,finishEntrance:B1,advanceEntrance:e9,setVisualQuality:(m)=>{if(m==="economy"&&$.on)Gi();Y.eco=m!=="cinema"||$.on&&($.resolution===8192||Hi()&&$.resolution>=4096);F1();hn();Se()}},O.available||ze("\u041F\u043E\u0432\u0435\u0440\u043D\u0438 \u043A\u0432\u0430\u0440\u0442\u0438\u0440\u0443. \u0414\u043B\u044F \u0432\u0445\u043E\u0434\u0430 \u0432\u044B\u0431\u0435\u0440\u0438 \xAB\u041F\u0440\u043E\u0433\u0443\u043B\u043A\u0430\xBB.",2600)}L6().catch(s=>{console.error(s),o0("status").textContent="\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u043E\u0442\u043A\u0440\u044B\u0442\u044C 3D: "+(s.message||"\u043E\u0448\u0438\u0431\u043A\u0430 WebGL")+". \u041E\u0442\u043A\u0440\u043E\u0439 \u0444\u0430\u0439\u043B \u0432 \u043F\u043E\u043B\u043D\u043E\u0446\u0435\u043D\u043D\u043E\u043C \u0431\u0440\u0430\u0443\u0437\u0435\u0440\u0435 \u0441 WebGL 2, \u0430 \u043D\u0435 \u0432 \u043F\u0440\u0435\u0434\u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440\u0435."});})();
+o0("status").hidden=!0,window.__home={scene:ae,model:zt,ren:A0,cam:P0,st:Y,groups:Cn,doors:to,solids:ki,roomInfo:Vi,select:Bt,teleport:X3,setMode:oo,canStand:lo,step:A3,renderUi:hn,mark:Se,mirrors:D1,portals:L1,lights:Oi,libraryMaterials:ti,glassMaterials:Qr,composer:Rn,performance:window.__homePerf?.state,culling:window.__homeCuller?.state,hd:$,catalog:Vs,hdToggle:W3,hdSchedule:Gs,stopHd:Gi,hdOrig:ro,hdApplied:N1,contact:Xe,reflective:Pn,probeStatus:Ct,probeCache:kt,mobileHdProfile:Hi,hdBudget:k3,entry:O,startEntrance:Qc,resetEntrance:zs,finishEntrance:B1,advanceEntrance:e9,setVisualQuality:(m)=>{if(m==="economy"&&$.on)Gi();Y.eco=m!=="cinema"||$.on&&($.resolution===8192||Hi()&&$.resolution>=4096);F1();hn();Se()}},O.available||ze("\u041F\u043E\u0432\u0435\u0440\u043D\u0438 \u043A\u0432\u0430\u0440\u0442\u0438\u0440\u0443. \u0414\u043B\u044F \u0432\u0445\u043E\u0434\u0430 \u0432\u044B\u0431\u0435\u0440\u0438 \xAB\u041F\u0440\u043E\u0433\u0443\u043B\u043A\u0430\xBB.",2600)}L6().catch(s=>{
+console.error(s);
+const status=o0("status");
+status.textContent=/webgl|context/i.test(s.message||"")
+ ? "Не удалось запустить 3D. Закрой лишние вкладки и открой игру в браузере с WebGL 2."
+ : "Не удалось загрузить квартиру. Проверь подключение к интернету и попробуй ещё раз.";
+status.hidden=false;
+delete status.dataset.models;
+status.dataset.error="";
+const retry=document.createElement("button");
+retry.className="primary";
+retry.textContent="Повторить запуск";
+retry.onclick=()=>location.reload();
+status.append(retry);
+});})();

@@ -139,3 +139,22 @@ html.installed body.touch-game #entryFull{display:none!important}
  .gift-edition .entryStory h1{font-size:25px;margin:6px 0}
  .gift-edition .entryStory p{margin-bottom:8px}
 }
+
+/* V96.4. The line tracks decoded model bytes. Lighting is a separate step. */
+#status[data-models]::after,#rotateProgress[data-models]::after{
+ content:"";display:block;width:min(56vw,270px);height:3px;margin:0 auto;border-radius:4px;
+ background:linear-gradient(to right,#76523c var(--loaded,0%),#78523825 var(--loaded,0%))
+}
+#rotateProgress{color:#694934;font-size:13px;font-weight:500;margin:16px auto}
+#rotateProgress[data-models]::after{margin-top:12px}
+#status[data-error] button{min-width:170px;border-radius:24px}
+@media (orientation:landscape) and (pointer:coarse){
+ .gift-edition body[data-entrance="idle"] #entryOverlay{
+   padding-left:max(4.5vw,calc(env(safe-area-inset-left) + 12px));
+   padding-bottom:max(7dvh,calc(env(safe-area-inset-bottom) + 8px))
+ }
+ .gift-edition body[data-entrance="idle"] #entryOverlay .entryCard{
+   max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px);
+   overflow-y:auto;scrollbar-width:none;border-radius:0;padding-left:3px
+ }
+}

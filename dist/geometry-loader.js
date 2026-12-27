@@ -2,11 +2,28 @@
    Validate the same decoded GLB (length/header/SHA), with original-path fallback. */
 (()=>{
 'use strict';
-const base=window.__homeVisual.phone?'./phone963/':'./';
+const base=window.__homeVisual.phone?'./phone964/':'./';
 let manifest=null;
+const counts=new Map();
+const status=document.getElementById('status'),portrait=document.getElementById('rotateProgress');
+new MutationObserver(()=>{
+ portrait.hidden=status.hidden;
+ portrait.textContent=status.hasAttribute('data-error')?'Поверни телефон, чтобы повторить загрузку':status.textContent;
+}).observe(status,{attributes:true,attributeFilter:['hidden','data-error'],childList:true});
+function progress(path,bytes,files){
+ if(!window.__homeVisual.phone||status.hidden||status.hasAttribute('data-error'))return;
+ counts.set(path,bytes);
+ const total=Object.values(files).reduce((n,f)=>n+f.bytes,0);
+ const done=Array.from(counts.values()).reduce((a,b)=>a+b,0);
+ for(const el of [status,portrait]){
+  el.dataset.models='';
+  el.style.setProperty('--loaded',Math.min(100,done*100/total)+'%');
+ }
+}
+
 const state={gzip:0,raw:0,fallback:0,bytes:0,decodedBytes:0,files:[]};
 async function catalog(){
- if(!manifest)manifest=fetch(base+'geometry-compressed.json',{credentials:'same-origin',cache:'force-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({}));
+ if(!manifest)manifest=phoneAssets.load(base+'geometry-compressed.json',{credentials:'same-origin',cache:'force-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({}));
  return manifest;
 }
 function validate(b,expected){
@@ -19,9 +36,9 @@ async function rawFetch(path,expected,signal){
  const r=await fetch('./'+path,{signal,credentials:'same-origin',cache:'force-cache'});if(!r.ok)throw Error('Geometry download failed');
  const b=await validate(await r.arrayBuffer(),expected);state.raw++;state.bytes+=b.byteLength;state.decodedBytes+=b.byteLength;state.files.push({path,format:'raw'});return b
 }
-async function fetchModel(path,expected,signal){
+async function fetchModel(path,expected,signal,retry=false){
  if(!/^(home\.glb|details\/(living|kitchen_bath|bed_hall|architecture|living58|kitchen58|bed58|curtain58)\/detail\.glb)$/.test(path))throw Error('Invalid geometry path');
- const entry=(await catalog())[path];
+ const files=await catalog(),entry=files[path];
  if(base!=='./' && entry)expected=entry;
  else expected=expected||entry;
  if(!expected||!Number.isInteger(expected.bytes)||expected.bytes<20||expected.bytes>25000000)throw Error('Geometry manifest missing');
@@ -29,13 +46,13 @@ async function fetchModel(path,expected,signal){
  const fallback=typeof window.fflate?.gunzipSync==='function';
  if(entry&&entry.bytes===expected.bytes&&(!expected.sha256||entry.sha256===expected.sha256)&&(native||fallback)){
   try{
-   const r=await fetch(base+path+'.gz',{signal,credentials:'same-origin',cache:'force-cache'});if(!r.ok)throw Error('Compressed geometry unavailable');
+   const r=await phoneAssets.load(base+path+'.gz',{signal,credentials:'same-origin',cache:'force-cache'},retry);if(!r.ok)throw Error('Compressed geometry unavailable');
    if(!native||!r.body){
     const data=new Uint8Array(await r.arrayBuffer());
     if(signal?.aborted)throw new DOMException('Aborted','AbortError');
     const decoded=data[0]===31&&data[1]===139?window.fflate.gunzipSync(data,{out:new Uint8Array(expected.bytes)}):data;
     const b=await validate(decoded.buffer.slice(decoded.byteOffset,decoded.byteOffset+decoded.byteLength),expected);
-    state.gzip++;state.bytes+=entry.gzipBytes;state.decodedBytes+=b.byteLength;state.files.push({path,format:'gzip-fallback'});return b
+    progress(path,b.byteLength,files);state.gzip++;state.bytes+=entry.gzipBytes;state.decodedBytes+=b.byteLength;state.files.push({path,format:'gzip-fallback'});return b
    }
    // Hosting may decode Content-Encoding automatically. Peek a single chunk instead of buffering the packed file.
    const reader=r.body.getReader(),first=await reader.read();if(first.done)throw Error('Empty compressed geometry');
@@ -47,13 +64,16 @@ async function fetchModel(path,expected,signal){
    let read=0;
    const status=document.getElementById('status');
    let last=0;const limiter=new TransformStream({transform(c,ctr){read+=c.byteLength;
-   if(path==='home.glb'&&status&&performance.now()-last>120){
+   if(status&&!status.hasAttribute('data-error')&&performance.now()-last>120){
     last=performance.now();
-    status.textContent='Загружаем квартиру · '+Math.floor(100*read/expected.bytes)+'%';
+    progress(path,read,files);
+    if(path==='home.glb')status.textContent='Загружаем модель · '+Math.floor(100*read/expected.bytes)+'%';
    }if(read>expected.bytes)throw Error('Decoded geometry too large');ctr.enqueue(c)}});
    const b=await validate(await new Response(body.pipeThrough(limiter)).arrayBuffer(),expected);
-   state.gzip++;state.bytes+=entry.gzipBytes;state.decodedBytes+=b.byteLength;state.files.push({path,format:'gzip'});return b
-  }catch(e){if(signal?.aborted)throw e;state.fallback++}
+   progress(path,b.byteLength,files);state.gzip++;state.bytes+=entry.gzipBytes;state.decodedBytes+=b.byteLength;state.files.push({path,format:'gzip'});return b
+  }catch(e){if(signal?.aborted)throw e;
+   if(base!=='./'&&!retry)return fetchModel(path,expected,signal,true);
+   state.fallback++}
  }
  if(entry?.compressedOnly)throw Error('Compressed detail unavailable');
  return rawFetch(path,expected,signal)

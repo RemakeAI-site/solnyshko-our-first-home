@@ -3,7 +3,7 @@
  const low=navigator.deviceMemory<=2;
  const state=window.studio={low,instances:0,hidden:0};
  async function unpack(name){
-   const r=await fetch('./'+name+'.gz');
+   const r=await phoneAssets.load('./'+name+'.gz');
    if(!r.ok)throw Error(name);
    let b=new Uint8Array(await r.arrayBuffer());
    if(b[0]===31&&b[1]===139){
@@ -32,7 +32,7 @@
    document.getElementById('space').focus({preventScroll:true});
  };
  const phone=window.__homeVisual.phone;
- const maps=[read('studio',768,1024).catch(()=>null),low?null:(phone?read('phone963/garden',384,512):read('garden',1536,2048)).catch(()=>null)];
+ const maps=[read('studio',768,1024).catch(()=>null),low?null:(phone?read('phone964/garden',384,512):read('garden',1536,2048)).catch(()=>null)];
  state.map=async (i,Texture,make)=>{
    const a=await maps[i];maps[i]=null;if(!a)return make();
    const t=new Texture(a,i&&phone?384:768*(i+1),i&&phone?512:1024*(i+1));

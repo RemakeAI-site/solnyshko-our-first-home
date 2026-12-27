@@ -13,13 +13,24 @@ with sync_playwright() as pw:
     session=page.context.new_cdp_session(page)
     session.send('Network.enable')
     session.send('Network.emulateNetworkConditions',dict(offline=False,latency=70,downloadThroughput=1500000,uploadThroughput=500000))
-    page.goto('http://127.0.0.1:3081/gift.html')
-    page.wait_for_function('!!window.__home')
-    print(page.evaluate('[performance.now(),performance.getEntriesByType("resource").reduce((n,r)=>n+r.transferSize,0)]'))
-    assert page.evaluate('''__home.entry.routeValid && __homeVisual.phone && __homeVisual.gift &&
-        __homeDetails.report.loaded.length===8 && __homeGeometry.state.gzip===9 &&
-        document.querySelector("canvas").clientWidth===innerWidth &&
-        document.querySelector("canvas").clientHeight===innerHeight''')
+    for attempt in range(2):
+        if attempt:
+            session.send('Network.clearBrowserCache')
+            page.set_viewport_size(dict(width=390,height=844))
+        page.goto('http://127.0.0.1:3081/gift.html')
+        if attempt:
+            page.wait_for_function("document.querySelector('#rotateProgress').hasAttribute('data-models')")
+            page.set_viewport_size(dict(width=844,height=390))
+        page.wait_for_function('!!window.__home && landscapeGate.hidden')
+        print(page.evaluate('[performance.now(),performance.getEntriesByType("resource").reduce((n,r)=>n+r.transferSize,0)]'))
+        assert page.evaluate('''__home.entry.routeValid && __homeVisual.phone && __homeVisual.gift &&
+            __homeDetails.report.loaded.length===8 && __homeGeometry.state.gzip===9 &&
+            document.querySelector("canvas").clientWidth===innerWidth &&
+            document.querySelector("canvas").clientHeight===innerHeight''')
+        print(page.evaluate('phoneAssets.state'))
+        if attempt:
+            assert page.evaluate('phoneAssets.state.hits===13')
+    page.screenshot(path='/tmp/door964.png',scale='css')
     page.locator('#entryFull').tap()
     page.locator('#screenHelp button').tap()
     page.locator('#entryStart').tap()
