@@ -121,3 +121,21 @@ body.clean-frame :is(.brand,.folio,.tools,.panel,.bottom,.hint,.stick,#cross,.re
   content:"Солнышко";font:normal clamp(40px,7vw,74px)/1.1 Georgia,serif;
   letter-spacing:-.04em;color:#493226;
 }
+
+/* V96.3 */
+#space{width:100%;height:100%;height:100dvh}
+#space canvas{width:100%!important;height:100%!important}
+.gift-edition body.touch-game[data-entrance="idle"] #entryFull:not([hidden]){display:inline-flex!important}
+html.installed body #fs,html.installed body #rotateFull,
+html.installed.gift-edition body.touch-game[data-entrance="idle"] #entryFull:not([hidden]),
+html.installed body.touch-game #entryFull{display:none!important}
+#screenHelp{background:#fff8ec;color:#483326;padding:20px 24px;max-width:min(440px,90vw);max-height:85dvh;border:0;border-radius:22px;overscroll-behavior:contain}
+#screenHelp h2{margin:0;font:26px/1.1 Georgia,serif}
+#screenHelp p{line-height:1.45}
+#screenHelp button{width:100%;min-height:44px}
+#screenHelp::backdrop{background:#25171099}
+@media (orientation:landscape) and (max-height:345px){
+ .gift-edition body[data-entrance="idle"] #entryOverlay .entryCard{max-height:calc(100dvh - 36px);overflow:auto;width:42vw}
+ .gift-edition .entryStory h1{font-size:25px;margin:6px 0}
+ .gift-edition .entryStory p{margin-bottom:8px}
+}

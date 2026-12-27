@@ -2,10 +2,11 @@
    Validate the same decoded GLB (length/header/SHA), with original-path fallback. */
 (()=>{
 'use strict';
+const base=window.__homeVisual.phone?'./phone963/':'./';
 let manifest=null;
 const state={gzip:0,raw:0,fallback:0,bytes:0,decodedBytes:0,files:[]};
 async function catalog(){
- if(!manifest)manifest=fetch('./geometry-compressed.json',{credentials:'same-origin',cache:'force-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({}));
+ if(!manifest)manifest=fetch(base+'geometry-compressed.json',{credentials:'same-origin',cache:'force-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({}));
  return manifest;
 }
 function validate(b,expected){
@@ -21,13 +22,14 @@ async function rawFetch(path,expected,signal){
 async function fetchModel(path,expected,signal){
  if(!/^(home\.glb|details\/(living|kitchen_bath|bed_hall|architecture|living58|kitchen58|bed58|curtain58)\/detail\.glb)$/.test(path))throw Error('Invalid geometry path');
  const entry=(await catalog())[path];
- expected=expected||entry;
+ if(base!=='./' && entry)expected=entry;
+ else expected=expected||entry;
  if(!expected||!Number.isInteger(expected.bytes)||expected.bytes<20||expected.bytes>25000000)throw Error('Geometry manifest missing');
  const native=typeof DecompressionStream==='function'&&typeof TransformStream==='function'&&typeof ReadableStream==='function';
  const fallback=typeof window.fflate?.gunzipSync==='function';
  if(entry&&entry.bytes===expected.bytes&&(!expected.sha256||entry.sha256===expected.sha256)&&(native||fallback)){
   try{
-   const r=await fetch('./'+path+'.gz',{signal,credentials:'same-origin',cache:'force-cache'});if(!r.ok)throw Error('Compressed geometry unavailable');
+   const r=await fetch(base+path+'.gz',{signal,credentials:'same-origin',cache:'force-cache'});if(!r.ok)throw Error('Compressed geometry unavailable');
    if(!native||!r.body){
     const data=new Uint8Array(await r.arrayBuffer());
     if(signal?.aborted)throw new DOMException('Aborted','AbortError');
@@ -42,7 +44,13 @@ async function fetchModel(path,expected,signal){
    const gzip=chunk[0]===31&&chunk[1]===139;
    const body=gzip?stream.pipeThrough(new DecompressionStream('gzip')):stream;
    // Strict decoded byte limit prevents accidental excessive allocation.
-   let read=0;const limiter=new TransformStream({transform(c,ctr){read+=c.byteLength;if(read>expected.bytes)throw Error('Decoded geometry too large');ctr.enqueue(c)}});
+   let read=0;
+   const status=document.getElementById('status');
+   let last=0;const limiter=new TransformStream({transform(c,ctr){read+=c.byteLength;
+   if(path==='home.glb'&&status&&performance.now()-last>120){
+    last=performance.now();
+    status.textContent='Загружаем квартиру · '+Math.floor(100*read/expected.bytes)+'%';
+   }if(read>expected.bytes)throw Error('Decoded geometry too large');ctr.enqueue(c)}});
    const b=await validate(await new Response(body.pipeThrough(limiter)).arrayBuffer(),expected);
    state.gzip++;state.bytes+=entry.gzipBytes;state.decodedBytes+=b.byteLength;state.files.push({path,format:'gzip'});return b
   }catch(e){if(signal?.aborted)throw e;state.fallback++}

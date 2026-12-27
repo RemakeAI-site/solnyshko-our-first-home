@@ -31,10 +31,11 @@
    window.__home.teleport(select.value);
    document.getElementById('space').focus({preventScroll:true});
  };
- const maps=[read('studio',768,1024).catch(()=>null),low?null:read('garden',1536,2048).catch(()=>null)];
+ const phone=window.__homeVisual.phone;
+ const maps=[read('studio',768,1024).catch(()=>null),low?null:(phone?read('phone963/garden',384,512):read('garden',1536,2048)).catch(()=>null)];
  state.map=async (i,Texture,make)=>{
    const a=await maps[i];maps[i]=null;if(!a)return make();
-   const t=new Texture(a,768*(i+1),1024*(i+1));
+   const t=new Texture(a,i&&phone?384:768*(i+1),i&&phone?512:1024*(i+1));
    Object.assign(t,{mapping:306,type:1016,minFilter:1006,magFilter:1006,colorSpace:'srgb-linear',needsUpdate:true});
    return {texture:t};
  };
@@ -108,7 +109,10 @@
        if(/^(Exterior_Entry|Door_Entry)$/.test(p.name))outside=true;
      }
      if(outside&&!o.material.transparent)o.renderOrder=-3;
-     if(!fixed||o.isInstancedMesh)return;
+     if(!fixed||o.isInstancedMesh){
+       if(phone&&!outside&&new Box().setFromObject(o).max.z<-.04)interior.push(o);
+       return;
+     }
      const b=new Box().setFromObject(o);
      if(!outside && b.max.z < -.04){
        interior.push(o);
